@@ -4,9 +4,9 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.hulkhiretech.payments</groupId>
-	<artifactId>paymentgatewayserver</artifactId>
+	<artifactId>paymentgatewayservice</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>paymentgatewayserver</name>
+	<name>paymentgatewayservice</name>
 	<description></description>
 
 	<properties>
@@ -15,7 +15,7 @@
 		<java.version>17</java.version>
 		<maven.compiler.source>17</maven.compiler.source>
 		<maven.compiler.target>17</maven.compiler.target>
-		<spring.application.name>paymentgatewayserver</spring.application.name>
+		<spring.application.name>paymentgatewayservice</spring.application.name>
 		<junit.jupiter.version>5.8.1</junit.jupiter.version>
 		<junit.platform.version>1.8.1</junit.platform.version>
 		<spring-cloud.version>2021.0.3</spring-cloud.version>
@@ -30,21 +30,21 @@
 			<properties>
 				<spring.profiles.active>local</spring.profiles.active>
 				<logging.path>
-					D:\\ctws\\oct25ct\\logs\\paymentgatewayserver</logging.path>
+					D:\\ctws\\oct25ct\\logs\\paymentgatewayservice</logging.path>
 			</properties>
 		</profile>
 		<profile>
 			<id>dev</id>
 			<properties>
 				<spring.profiles.active>dev</spring.profiles.active>
-				<logging.path>/var/lib/tomcat/logs/cpt/paymentgatewayserver</logging.path>
+				<logging.path>/var/lib/tomcat/logs/cpt/paymentgatewayservice</logging.path>
 			</properties>
 		</profile>
 		<profile>
 			<id>prod</id>
 			<properties>
 				<spring.profiles.active>prod</spring.profiles.active>
-				<logging.path>/var/lib/tomcat/logs/cpt/paymentgatewayserver</logging.path>
+				<logging.path>/var/lib/tomcat/logs/cpt/paymentgatewayservice</logging.path>
 			</properties>
 		</profile>
 	</profiles>
@@ -93,6 +93,11 @@
 			<scope>provided</scope>
 		</dependency>
 
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-aop</artifactId>
+		</dependency>
+
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>
@@ -129,7 +134,7 @@
 				<version>3.5.1</version>
 				<configuration>
 					<to>
-						<image>payment-gateway-server</image>
+						<image>payment-gateway-service</image>
 					</to>
 				</configuration>
 			</plugin>
